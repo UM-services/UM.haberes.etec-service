@@ -1,8 +1,8 @@
 # UM.haberes.etec-service
 
 ![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.2-6DB33F?logo=springboot&logoColor=white)
-![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2025.1.4-6DB33F?logo=spring&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)
+![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2026.0.0-6DB33F?logo=spring&logoColor=white)
 ![Apache Maven](https://img.shields.io/badge/Apache%20Maven-3-C71A36?logo=apachemaven&logoColor=white)
 ![OpenFeign](https://img.shields.io/badge/OpenFeign-Spring%20Cloud-grey)
 ![Consul](https://img.shields.io/badge/Consul-Discovery-F24C53?logo=consul&logoColor=white)
@@ -15,11 +15,11 @@ Microservicio Spring Boot del sistema de haberes (ETEC). No accede a base de dat
 las validaciones de negocio viven acá y la persistencia —incluido el cálculo de la
 liquidación— la resuelve `haberes-core-service` a través de OpenFeign.
 
-Versión actual: `0.7.0` (ver [CHANGELOG.md](CHANGELOG.md)).
+Versión actual: `0.7.1` (ver [CHANGELOG.md](CHANGELOG.md)).
 
 ## Stack
 
-- Java 25 / Spring Boot 4.1.2 / Spring Cloud 2025.1.4
+- Java 25 / Spring Boot 4.2.0 / Spring Cloud 2026.0.0
 - Consul (service discovery), OpenFeign (HC5), Caffeine (caché)
 - Springdoc OpenAPI, Spring Boot Actuator
 - Lombok, JUnit 5 + Mockito
