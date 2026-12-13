@@ -15,7 +15,7 @@ Base de los endpoints de core: `/api/haberes/core/**`.
 
 ## Stack
 
-- Java 25, Spring Boot 4.1.2, Spring Cloud 2025.1.4, Maven (`./mvnw`).
+- Java 25, Spring Boot 4.2.0, Spring Cloud 2026.0.0, Maven (`./mvnw`).
 - Consul para discovery, OpenFeign con HC5, Caffeine para caché.
 - Lombok, Jakarta Bean Validation, Springdoc, Actuator.
 - JUnit 5, Mockito y AssertJ.

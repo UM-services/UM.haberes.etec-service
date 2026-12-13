@@ -4,6 +4,30 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el versionado [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.7.1] - 2026-12-13
+
+Parche: actualiza la plataforma a Spring Boot 4.2.0 y migra el manejo de errores
+de core a Jackson 3.
+
+### Cambiado
+
+- `pom.xml`: Spring Boot `4.1.2` → `4.2.0`, Spring Cloud `2025.1.4` → `2026.0.0`,
+  `springdoc-openapi-starter-webmvc-ui` `3.1.1` → `3.3.0` y `jacoco-maven-plugin`
+  `0.8.15` → `0.8.16`.
+- `pom.xml`: se eliminan del `dependencyManagement` los overrides explícitos de
+  `tools.jackson.core:jackson-core` (`3.1.7`) y `commons-fileupload` (`1.6.0`).
+- `EtecExceptionHandler`: el parseo del cuerpo JSON de core pasa de Jackson 2
+  (`com.fasterxml.jackson.databind`) a Jackson 3 (`tools.jackson.databind`), usando
+  `JsonMapper` con `FAIL_ON_NULL_FOR_PRIMITIVES` deshabilitado, `JsonNode.asString()`
+  y `JacksonException`. El `ProblemDetail` se arma igual: `detail`, `message` o
+  `error` del cuerpo, o el cuerpo crudo cuando no es JSON.
+
+### Documentación
+
+- `README.md`: versión actual `0.7.1`; badges y stack con Spring Boot `4.2.0` y
+  Spring Cloud `2026.0.0`.
+- `AGENTS.md`: stack con Spring Boot `4.2.0` y Spring Cloud `2026.0.0`.
+
 ## [0.7.0] - 2026-11-25
 
 Séptima versión: la asignación de cargo transporta las horas del cargo y las veces
