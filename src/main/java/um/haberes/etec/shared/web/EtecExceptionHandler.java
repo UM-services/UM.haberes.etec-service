@@ -1,5 +1,9 @@
 package um.haberes.etec.shared.web;
 
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -7,9 +11,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import feign.FeignException;
 import um.haberes.etec.shared.exception.EtecConflictException;
@@ -18,7 +22,7 @@ import um.haberes.etec.shared.exception.EtecValidationException;
 @RestControllerAdvice
 public class EtecExceptionHandler {
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build();
 
     @ExceptionHandler(EtecValidationException.class)
     public ResponseEntity<ProblemDetail> handleValidation(EtecValidationException exception) {
@@ -65,11 +69,11 @@ public class EtecExceptionHandler {
             JsonNode node = objectMapper.readTree(body);
             for (String field : new String[] {"detail", "message", "error"}) {
                 JsonNode value = node.get(field);
-                if (value != null && !value.asText().isBlank()) {
-                    return value.asText();
+                if (value != null && !value.asString().isBlank()) {
+                    return value.asString();
                 }
             }
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             // El cuerpo no es JSON: se devuelve tal cual.
         }
         return body;
