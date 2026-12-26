@@ -1,12 +1,16 @@
 flowchart TD
-    PR["Pull request a main / develop / staging"] --> VER0["mvn -B verify"]
-    DEV["Push a develop"] --> VER1["mvn -B verify"]
-    STG["Push a staging"] --> VER2["mvn -B verify"]
-    MAIN["Push a main"] --> VER3["mvn -B verify + SonarCloud"]
+    PR["Pull request a main / develop / staging"] --> VER0["mvn -B -Dsurefire.forkCount=2 verify"]
+    DEV["Push a develop"] --> VER1["mvn -B -Dsurefire.forkCount=2 verify"]
+    STG["Push a staging"] --> VER2["mvn -B -Dsurefire.forkCount=2 verify"]
+    MAIN["Push a main"] --> VER3["mvn -B -Dsurefire.forkCount=2 verify + SonarCloud"]
 
-    VER1 --> IMG1["docker build y push<br/>imagen develop:sha"]
-    VER2 --> IMG2["docker build y push<br/>imagen staging:sha"]
-    VER3 --> IMG3["docker build y push<br/>imagen version / latest"]
+    VER1 --> JAR1["upload-artifact: haberes-etec-jar"]
+    VER2 --> JAR2["upload-artifact: haberes-etec-jar"]
+    VER3 --> JAR3["upload-artifact: haberes-etec-jar"]
+
+    JAR1 --> IMG1["download-artifact + docker build (Dockerfile runtime-only)<br/>y push imagen develop:sha"]
+    JAR2 --> IMG2["download-artifact + docker build (Dockerfile runtime-only)<br/>y push imagen staging:sha"]
+    JAR3 --> IMG3["download-artifact + docker build (Dockerfile runtime-only)<br/>y push imagen version / latest"]
 
     IMG1 --> DEP1["deploy develop<br/>runner self-hosted develop"]
     IMG2 --> DEP2["deploy staging y staging-new<br/>runners self-hosted"]
@@ -17,5 +21,5 @@ flowchart TD
     APP -->|"health readiness"| CONSUL[("consul-service:8500")]
     APP -->|"OpenFeign"| CORE["haberes-core-service"]
 
-    VER0 --> DOCS["docs: GitHub Pages y wiki"]
+    VER0 --> DOCS["docs: GitHub Pages (upload-pages-artifact@v5) y wiki"]
     MAIN --> DOCS
