@@ -83,7 +83,7 @@ jobs:
               <div id="milestones" class="section"></div>
               <div id="pull-requests" class="section"></div>
           
-              <script>mermaid.initialize({startOnLoad:true});</script>
+              <script>mermaid.initialize({startOnLoad:false});</script>
               <script>
                   document.getElementById('update-date').textContent = new Date().toLocaleString('es-AR');
               </script>
@@ -142,7 +142,7 @@ jobs:
                       })
                       .then(text => {
                           holder.textContent = text;
-                          mermaid.init(undefined, holder);
+                          return mermaid.run({ nodes: [holder] });
                       })
                       .catch(() => section.remove());
               });
@@ -236,7 +236,7 @@ jobs:
           fi
 
       - name: Upload artifacts
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 

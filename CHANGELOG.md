@@ -4,6 +4,39 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el versionado [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.7.2] - 2026-12-26
+
+Parche: la imagen Docker pasa a ser runtime-only y el JAR se construye una sola vez
+en CI y se comparte como artefacto entre jobs.
+
+### Cambiado
+
+- `Dockerfile`: se elimina la etapa de compilación con Maven; la imagen parte de
+  `eclipse-temurin:25-jre-alpine`, instala `curl` con `apk add --no-cache` y copia
+  `target/um.haberes.etec-service.jar` con `--chown=appuser:appgroup`.
+- `.dockerignore`: contexto de build mínimo para excluir fuentes, documentación,
+  configuración de IDE y metadatos de Git, conservando sólo
+  `target/um.haberes.etec-service.jar`.
+- `maven.yml`, `deploy-develop.yml`, `deploy-staging.yml`: el job de verificación
+  ejecuta `mvn -B -Dsurefire.forkCount=2 verify` (y SonarCloud en `main`), sube el
+  JAR como artefacto `haberes-etec-jar` (`actions/upload-artifact@v7`) y el job de
+  imagen lo descarga con `actions/download-artifact@v8` antes de construir la imagen.
+- `pom.xml`: nueva propiedad `surefire.forkCount` con valor `1` por defecto y
+  configuración de `maven-surefire-plugin` con `forkCount=${surefire.forkCount}` y
+  `reuseForks=true`; CI la sobreescribe a `2` para paralelizar las suites.
+- `generate-docs.yml`: `actions/upload-pages-artifact` `v4` → `v5`.
+- `generate-docs.yml`: el visor de diagramas usa `mermaid.initialize({startOnLoad:false})`
+  y `mermaid.run({ nodes: [holder] })` tras cargar el `.mmd`, para evitar que
+  `startOnLoad` marque como procesados los contenedores vacíos antes del `fetch` y
+  los diagramas queden como texto plano.
+
+### Documentación
+
+- `README.md`: versión actual `0.7.2`.
+- `docs/diagrams/despliegue.mmd`: refleja la verificación con `forkCount=2`, la
+  subida/descarga del artefacto JAR, la imagen runtime-only y
+  `upload-pages-artifact@v5`.
+
 ## [0.7.1] - 2026-12-13
 
 Parche: actualiza la plataforma a Spring Boot 4.2.0 y migra el manejo de errores
