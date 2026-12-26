@@ -15,7 +15,7 @@ Microservicio Spring Boot del sistema de haberes (ETEC). No accede a base de dat
 las validaciones de negocio viven acá y la persistencia —incluido el cálculo de la
 liquidación— la resuelve `haberes-core-service` a través de OpenFeign.
 
-Versión actual: `0.7.1` (ver [CHANGELOG.md](CHANGELOG.md)).
+Versión actual: `0.7.2` (ver [CHANGELOG.md](CHANGELOG.md)).
 
 ## Stack
 
